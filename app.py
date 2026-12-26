@@ -691,82 +691,60 @@ class AURA:
             "AI-Based Mood Music Discovery System"
         )
 
-        description = """
-AURA is an educational artificial intelligence project.
+        sections = [
+            ("🎯  PROBLEM DEFINITION", [
+                ("Agent", "The AURA system, which predicts mood and searches for paths between genres."),
+                ("Environment", "The music dataset and the user who selects mood, genre and song features."),
+                ("Sensors",
+                 "Sliders and dropdown menus used to enter energy, valence, danceability, tempo and acousticness."),
+                ("Actuators", "The predicted mood, recommended songs and genre path shown on the screen."),
+                ("State", "Current slider values in the predictor, and the current genre node in the explorer."),
+                ("Goal", "Predict the correct mood, and reach the target genre from the starting genre."),
+                ("Actions", "Search songs, predict mood, run BFS or DFS, like a song and save a mood search."),
+                ("Performance Measure", "Model accuracy for prediction, and nodes visited for BFS and DFS.")
+            ]),
+            ("🎭  FOUR MOOD CLASSES", [
+                ("Happy", "Cheerful and positive"),
+                ("Sad", "Melancholic and emotional"),
+                ("Calm", "Relaxing and peaceful"),
+                ("Energetic", "High-energy and upbeat")
+            ]),
+            ("🤖  MACHINE LEARNING", [
+                ("KNN", "K-Nearest Neighbors"),
+                ("Naive Bayes", "Gaussian Naive Bayes")
+            ]),
+            ("🔍  SEARCH ALGORITHMS", [
+                ("BFS", "Breadth-First Search"),
+                ("DFS", "Depth-First Search")
+            ]),
+            ("🎵  MUSICAL FEATURES", [
+                ("Features", "Energy, Valence, Danceability, Tempo, Acousticness")
+            ]),
+            ("🛠  TECHNOLOGIES", [
+                ("Tools", "Python, Pandas, NumPy, Scikit-learn, Matplotlib, Tkinter"),
+                ("Dataset", "Synthetic educational dataset")
+            ])
+        ]
 
-PROBLEM DEFINITION
+        for title, items in sections:
+            tk.Label(
+                self.content,
+                text=title,
+                font=("Arial", 15, "bold"),
+                fg="#FFFFFF",
+                bg="#101426"
+            ).pack(anchor="w", pady=(20, 8))
 
-Agent: The AURA system, which predicts mood and
-searches for paths between genres.
-
-Environment: The music dataset and the user who
-selects mood, genre and song features.
-
-Sensors: Sliders and dropdown menus used to enter
-energy, valence, danceability, tempo and acousticness.
-
-Actuators: The predicted mood, recommended songs
-and genre path shown on the screen.
-
-State: Current slider values in the predictor, and
-the current genre node in the explorer.
-
-Goal: Predict the correct mood, and reach the
-target genre from the starting genre.
-
-Actions: Search songs, predict mood, run BFS or DFS,
-like a song and save a mood search.
-
-Performance Measure: Model accuracy for prediction,
-and nodes visited for BFS and DFS.
-
-FOUR MOOD CLASSES
-
-• Happy - Cheerful and positive
-• Sad - Melancholic and emotional
-• Calm - Relaxing and peaceful
-• Energetic - High-energy and upbeat
-
-MACHINE LEARNING
-
-• K-Nearest Neighbors (KNN)
-• Gaussian Naive Bayes
-
-SEARCH ALGORITHMS
-
-• Breadth-First Search (BFS)
-• Depth-First Search (DFS)
-
-MUSICAL FEATURES
-
-• Energy
-• Valence
-• Danceability
-• Tempo
-• Acousticness
-
-TECHNOLOGIES
-
-• Python
-• Pandas
-• NumPy
-• Scikit-learn
-• Matplotlib
-• Tkinter
-
-Dataset: Synthetic educational dataset.
-"""
-
-        tk.Label(
-            self.content,
-            text=description,
-            justify="left",
-            anchor="nw",
-            font=("Arial", 12),
-            fg="white",
-            bg="#101426"
-        ).pack(fill="both", expand=True)
-
+            for name, detail in items:
+                tk.Label(
+                    self.content,
+                    text=f"•  {name}:  {detail}",
+                    font=("Arial", 11),
+                    fg="#DDE3F5",
+                    bg="#101426",
+                    justify="left",
+                    wraplength=820
+                ).pack(anchor="w", padx=15, pady=3)
 
 if __name__ == "__main__":
     root = tk.Tk()
