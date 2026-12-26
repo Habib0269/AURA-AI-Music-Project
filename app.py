@@ -694,6 +694,32 @@ class AURA:
         description = """
 AURA is an educational artificial intelligence project.
 
+PROBLEM DEFINITION
+
+Agent: The AURA system, which predicts mood and
+searches for paths between genres.
+
+Environment: The music dataset and the user who
+selects mood, genre and song features.
+
+Sensors: Sliders and dropdown menus used to enter
+energy, valence, danceability, tempo and acousticness.
+
+Actuators: The predicted mood, recommended songs
+and genre path shown on the screen.
+
+State: Current slider values in the predictor, and
+the current genre node in the explorer.
+
+Goal: Predict the correct mood, and reach the
+target genre from the starting genre.
+
+Actions: Search songs, predict mood, run BFS or DFS,
+like a song and save a mood search.
+
+Performance Measure: Model accuracy for prediction,
+and nodes visited for BFS and DFS.
+
 FOUR MOOD CLASSES
 
 • Happy - Cheerful and positive
