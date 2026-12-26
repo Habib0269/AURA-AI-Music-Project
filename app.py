@@ -231,15 +231,29 @@ class AURA:
                 pady=13
             ).pack(fill="x", padx=12, pady=5)
 
-        self.content = tk.Frame(self.root, bg="#101426")
-        self.content.pack(
-            side="right",
-            expand=True,
-            fill="both",
-            padx=25,
-            pady=25
+        outer = tk.Frame(self.root, bg="#101426")
+        outer.pack(side="right", expand=True, fill="both", padx=25, pady=25)
+
+        canvas = tk.Canvas(outer, bg="#101426", highlightthickness=0)
+        scrollbar = tk.Scrollbar(outer, orient="vertical", command=canvas.yview)
+
+        self.content = tk.Frame(canvas, bg="#101426")
+        self.content.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
         )
 
+        window_id = canvas.create_window((0, 0), window=self.content, anchor="nw")
+        canvas.bind("<Configure>", lambda e: canvas.itemconfig(window_id, width=e.width))
+        canvas.configure(yscrollcommand=scrollbar.set)
+
+        canvas.pack(side="left", expand=True, fill="both")
+        scrollbar.pack(side="right", fill="y")
+
+        canvas.bind_all(
+            "<MouseWheel>",
+            lambda e: canvas.yview_scroll(int(-1 * (e.delta / 120)), "units")
+        )
     def clear(self):
         for widget in self.content.winfo_children():
             widget.destroy()
